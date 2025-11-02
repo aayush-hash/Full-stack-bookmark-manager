@@ -1,0 +1,25 @@
+{
+  "name": "bookmark-backend",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "db:up": "docker-compose up -d",
+    "db:down": "docker-compose down",
+    "db:setup": "bun run src/scripts/setup-db.ts",
+    "db:reset": "docker-compose down && docker volume rm bookmark-backend_postgres_data --force && docker-compose up -d && timeout 10 && bun run src/scripts/setup-db.ts",
+    "db:logs": "docker logs bookmark_db"
+  },
+  "dependencies": {
+    "hono": "^4.0.0",
+    "@hono/zod-validator": "^0.3.0",
+    "postgres": "^3.4.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/pg": "^8.10.0"
+  },
+  "module": "src/index.ts",
+  "type": "module"
+}
