@@ -6,7 +6,7 @@ interface Props {
   onDelete: (id: number) => void;
 }
 
-export const BookmarkList = ({ bookmarks, onEdit, onDelete }: Props) => {
+export const BookmarkList = ({ bookmarks, onEdit, onDelete }: Props) => {  // Added 'export' here
   if (bookmarks.length === 0) {
     return (
       <div className="text-center py-8 text-gray-500">
